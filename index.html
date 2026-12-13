@@ -148,42 +148,97 @@
 
     <section class="outputs-section" id="outputs">
     <div class="outputs-container">
-        <h2 class="outputs-title">Group Projects and Outputs</h2>
+        <h2 class="outputs-title">Outputs</h2>
+
+        <div class="output-filters" role="group" aria-label="Choose which outputs to show">
+            <button type="button" class="filter-btn" data-filter="quizzes" aria-pressed="true">Quizzes</button>
+            <button type="button" class="filter-btn" data-filter="exam" aria-pressed="false">Exam</button>
+            <button type="button" class="filter-btn" data-filter="final" aria-pressed="false">Final Project Grades</button>
+        </div>
 
         <div class="outputs-grid">
-            <div class="output-card">
+            <div class="output-card" data-category="quizzes">
                 <div class="output-image-box">
                     <img src="quiz-1-front.jpg" alt="Quiz Number 1" class="output-img">
                 </div>
                 <p class="output-description">Quiz Number 1 Front</p>
             </div>
 
-            <div class="output-card">
+            <div class="output-card" data-category="quizzes">
                 <div class="output-image-box">
                     <img src="quiz-1-back.jpg" alt="Quiz Number 1" class="output-img">
                 </div>
                 <p class="output-description">Quiz Number 1 Back</p>
             </div>
 
-            <div class="output-card">
+            <div class="output-card" data-category="quizzes">
+                <div class="output-image-box">
+                    <img src="quiz-2.png" alt="Quiz 2 score" class="output-img">
+                </div>
+                <p class="output-description">Quiz 2: Requirements Analysis &amp; UML</p>
+            </div>
+
+            <div class="output-card" data-category="quizzes">
+                <div class="output-image-box">
+                    <img src="quiz-3.png" alt="Quiz 3 score" class="output-img">
+                </div>
+                <p class="output-description">Quiz 3: The SOLID Principles</p>
+            </div>
+
+            <div class="output-card" data-category="quizzes">
+                <div class="output-image-box">
+                    <img src="quiz-4.png" alt="Quiz 4 score" class="output-img">
+                </div>
+                <p class="output-description">Quiz 4: Software Review &amp; Inspection</p>
+            </div>
+
+            <div class="output-card" data-category="quizzes">
+                <div class="output-image-box">
+                    <img src="quiz-5.png" alt="Quiz 5 score" class="output-img">
+                </div>
+                <p class="output-description">Quiz 5: Advanced Software Architecture and Design Principles</p>
+            </div>
+
+            <div class="output-card" data-category="quizzes">
+                <div class="output-image-box">
+                    <img src="long-quiz.png" alt="Long Quiz score" class="output-img">
+                </div>
+                <p class="output-description">Long Quiz</p>
+            </div>
+
+            <div class="output-card" data-category="exam">
                 <div class="output-image-box">
                     <img src="Midterm.jpg" alt="Midterm Exam" class="output-img">
                 </div>
                 <p class="output-description">Midterm Exam</p>
             </div>
 
-            <div class="output-card">
+            <div class="output-card" data-category="final">
                 <div class="output-image-box">
-                    <img src="Midterm.jpg" alt="Project" class="output-img">
+                    <img src="evaluation-page-1.jpg" alt="Project evaluation form, page 1" class="output-img">
                 </div>
-                <p class="output-description">Music Box Final Project</p>
+                <p class="output-description">Project Evaluation (Page 1)</p>
             </div>
 
-            <div class="output-card">
+            <div class="output-card" data-category="final">
                 <div class="output-image-box">
-                    <img src="math-logo.jpg" alt="Project" class="output-img">
+                    <img src="evaluation-page-2.jpg" alt="Project evaluation form, page 2" class="output-img">
                 </div>
-                <p class="output-description">Calculus Assignment</p>
+                <p class="output-description">Project Evaluation (Page 2)</p>
+            </div>
+
+            <div class="output-card" data-category="final">
+                <div class="output-image-box">
+                    <img src="final-project-grade-1.jpg" alt="Final project grading sheet, page 1" class="output-img">
+                </div>
+                <p class="output-description">Final Project Presentation Grade (Page 1)</p>
+            </div>
+
+            <div class="output-card" data-category="final">
+                <div class="output-image-box">
+                    <img src="final-project-grade-2.jpg" alt="Final project grading sheet, page 2" class="output-img">
+                </div>
+                <p class="output-description">Final Project Presentation Grade (Page 2)</p>
             </div>
         </div>
     </div>
@@ -207,5 +262,41 @@
     </div>
 </footer>
 
+<dialog class="image-viewer" id="imageViewer" aria-label="Enlarged image">
+    <img src="" alt="">
+</dialog>
+
+<script>
+    // Show only the outputs in the chosen category
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const outputCards = document.querySelectorAll('.output-card');
+
+    function showCategory(category) {
+        filterButtons.forEach(btn => btn.setAttribute('aria-pressed', btn.dataset.filter === category));
+        outputCards.forEach(card => card.hidden = card.dataset.category !== category);
+    }
+
+    filterButtons.forEach(btn => btn.addEventListener('click', () => showCategory(btn.dataset.filter)));
+    showCategory('quizzes');
+
+    const viewer = document.getElementById('imageViewer');
+    const viewerImg = viewer.querySelector('img');
+
+    document.querySelectorAll('.output-img').forEach(img => {
+        img.tabIndex = 0;
+        const open = () => {
+            viewerImg.src = img.src;
+            viewerImg.alt = img.alt;
+            viewer.showModal();
+        };
+        img.addEventListener('click', open);
+        img.addEventListener('keydown', e => {
+            if (e.key === 'Enter') { e.preventDefault(); open(); }
+        });
+    });
+
+    // Click anywhere (or press Esc) to close
+    viewer.addEventListener('click', () => viewer.close());
+</script>
 </body>
 </html>
