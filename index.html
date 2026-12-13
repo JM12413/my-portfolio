@@ -154,6 +154,13 @@
             <button type="button" class="filter-btn" data-filter="quizzes" aria-pressed="true">Quizzes</button>
             <button type="button" class="filter-btn" data-filter="exam" aria-pressed="false">Exam</button>
             <button type="button" class="filter-btn" data-filter="final" aria-pressed="false">Final Project Grades</button>
+            <button type="button" class="filter-btn" data-filter="links" aria-pressed="false">Project Links</button>
+        </div>
+
+        <div class="project-links" data-category="links">
+            <a href="https://www.figma.com/design/ygJUAT6kqWrVmqYKJV5wst/Quotation-System?node-id=0-1&amp;t=DY4eHtq4fcTW3s8D-1" target="_blank" rel="noopener" class="project-link">View Figma Design</a>
+            <a href="https://balsamiq.cloud/sx5z0kf/p471roz" target="_blank" rel="noopener" class="project-link">View Balsamiq Wireframe</a>
+            <a href="https://github.com/Yurei0012/Colorways-Quotation" target="_blank" rel="noopener" class="project-link">View GitHub Repository</a>
         </div>
 
         <div class="outputs-grid">
@@ -269,11 +276,11 @@
 <script>
     // Show only the outputs in the chosen category
     const filterButtons = document.querySelectorAll('.filter-btn');
-    const outputCards = document.querySelectorAll('.output-card');
+    const categoryItems = document.querySelectorAll('[data-category]');
 
     function showCategory(category) {
         filterButtons.forEach(btn => btn.setAttribute('aria-pressed', btn.dataset.filter === category));
-        outputCards.forEach(card => card.hidden = card.dataset.category !== category);
+        categoryItems.forEach(item => item.hidden = item.dataset.category !== category);
     }
 
     filterButtons.forEach(btn => btn.addEventListener('click', () => showCategory(btn.dataset.filter)));

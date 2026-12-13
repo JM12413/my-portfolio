@@ -325,6 +325,33 @@ body {
   color: #ffffff;
 }
 
+/* Final project links */
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.project-links[hidden] {
+  display: none;
+}
+
+.project-link {
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: #2563EB;
+  border-radius: 8px;
+  padding: 10px 18px;
+  text-decoration: none;
+}
+
+.project-link:hover {
+  background-color: #295DCE;
+}
+
 .outputs-grid {
   display: flex;
   flex-wrap: wrap;
